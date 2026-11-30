@@ -47,7 +47,14 @@ const ogImage = `${image}?v=${DESIGN_VERSION}`;
     {
       photo && (
         <div class="author-photo">
-          <Image src={photo.src} alt={photo.alt} widths={[480, 900]} sizes="(max-width: 760px) 100vw, 420px" />
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            widths={[480, 900]}
+            sizes="(max-width: 760px) 100vw, 420px"
+            loading="eager"
+            fetchpriority="high"
+          />
         </div>
       )
     }
