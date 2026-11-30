@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import { DESIGN_VERSION } from "../../lib/og-image";
 import LogLayout from "../../layouts/LogLayout.astro";
 import TitleBlock from "./TitleBlock.astro";
@@ -14,9 +16,11 @@ interface Props {
   feed: { title: string; href: string };
   image: string;
   shorts?: string;
+  // Avatar in a column beside the title block, like the social card
+  photo?: { src: ImageMetadata; alt: string };
 }
 
-const { author, name, description, lead, feed, image, shorts } = Astro.props;
+const { author, name, description, lead, feed, image, shorts, photo } = Astro.props;
 
 const allPosts = await getAllPosts();
 const posts = allPosts.filter((post) => post.author === author);
@@ -25,20 +29,36 @@ const ogImage = `${image}?v=${DESIGN_VERSION}`;
 ---
 
 <LogLayout title={name} description={description} image={ogImage} feeds={[feed]}>
-  <TitleBlock label="Author" lead={lead} size="small">
-    {name}
-    <div slot="after" class="flex gap-1 flex-wrap -ml-2.5">
-      <a class="navlink" href={feed.href}>RSS</a>
-      {
-        shorts && (
-          <a class="navlink" href={shorts}>
-            YouTube Shorts
-          </a>
-        )
-      }
-      <span class="mono self-center px-2.5">{posts.length} entries</span>
-    </div>
-  </TitleBlock>
+  <div class:list={[photo && "author-head"]}>
+    <TitleBlock label="Author" lead={lead} size="small">
+      {name}
+      <div slot="after" class="flex gap-1 flex-wrap -ml-2.5">
+        <a class="navlink" href={feed.href}>RSS</a>
+        {
+          shorts && (
+            <a class="navlink" href={shorts}>
+              YouTube Shorts
+            </a>
+          )
+        }
+        <span class="mono self-center px-2.5">{posts.length} entries</span>
+      </div>
+    </TitleBlock>
+    {
+      photo && (
+        <div class="author-photo">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            widths={[480, 900]}
+            sizes="(max-width: 760px) 100vw, 420px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      )
+    }
+  </div>
   <Divider />
   <YearSections posts={posts} />
 </LogLayout>
