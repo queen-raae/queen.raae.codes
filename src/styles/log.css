@@ -768,6 +768,44 @@
     font-size: clamp(36px, 5vw, 72px);
   }
 
+  /* Author page with a photo: the photo fills a column on the right, like the social card.
+     Phones: a wide strip above the title block. */
+  .author-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 30vw, 420px);
+    border-bottom: 2px solid var(--color-ink);
+  }
+
+  .author-head .title-block {
+    border-bottom: 0;
+  }
+
+  .author-photo {
+    position: relative;
+    border-left: 2px solid var(--color-ink);
+  }
+
+  .author-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 760px) {
+    .author-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .author-photo {
+      order: -1;
+      aspect-ratio: 16 / 9;
+      border-left: 0;
+      border-bottom: 2px solid var(--color-ink);
+    }
+  }
+
   .title-block .standfirst {
     margin: 0;
     font-size: clamp(20px, 2vw, 26px);
