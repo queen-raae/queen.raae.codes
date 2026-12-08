@@ -1,0 +1,126 @@
+---
+import LogLayout from "../layouts/LogLayout.astro";
+import TitleBlock from "../components/log/TitleBlock.astro";
+import { OG_PAGES, getOgPageImage } from "../data/og-pages";
+
+// Get in touch: a Netlify form, standing in for the old SavvyCal booking links.
+// The retired offer pages (/emergency/, /gatsby-emergency/, /gatsby-code-review/, /done-for-you-demo/) redirect here.
+const { title: TITLE, description: DESCRIPTION } = OG_PAGES["contact"];
+const topics = ["Speaking", "Podcast", "Help with my project", "Just saying hi"];
+---
+
+<LogLayout title={TITLE} description={DESCRIPTION} image={getOgPageImage("contact")} newsletter={false}>
+  <TitleBlock
+    lead="Want me on your stage, your podcast or your project? Tell me a little about it and I'll get back to you."
+  >
+    Get in <span class="acid">touch</span>
+  </TitleBlock>
+
+  <section class="contact ruled gutter">
+    <!-- First in the markup so it sits above the form on phones; wide screens move it to the right -->
+    <aside class="contact-aside">
+      <span class="mono contact-tag">Looking for a call?</span>
+      <p>
+        Code Reviews, Emergency Calls and Demos have sailed off into the sunset. Get in touch and we'll figure it out.
+      </p>
+    </aside>
+    <form
+      class="contact-form"
+      name="contact"
+      method="POST"
+      action="/contact/"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      data-contact-form
+    >
+      <input type="hidden" name="form-name" value="contact" />
+      <p class="sr-only-log" aria-hidden="true">
+        <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      </p>
+
+      <div class="contact-row">
+        <div class="contact-field">
+          <label for="contact-name" class="contact-label">Your name</label>
+          <input id="contact-name" name="name" type="text" required autocomplete="name" class="field" />
+        </div>
+        <div class="contact-field">
+          <label for="contact-email" class="contact-label">Your email</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="you@somewhere.no"
+            class="field"
+          />
+        </div>
+      </div>
+
+      <fieldset class="contact-topics">
+        <legend class="contact-label">What's it about?</legend>
+        <div class="contact-chips">
+          {
+            topics.map((topic, index) => (
+              <label class="contact-chip">
+                <input type="radio" name="topic" value={topic} checked={index === 0} />
+                {topic}
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="contact-field">
+        <label for="contact-message" class="contact-label">Your message</label>
+        <textarea id="contact-message" name="message" rows="6" required class="field contact-message"></textarea>
+      </div>
+
+      <div class="contact-send">
+        <button type="submit" class="btn btn-fire">Send it <span class="arr" aria-hidden="true">→</span></button>
+        <span class="mono contact-note">Lands in my inbox, I read them all</span>
+      </div>
+      <p class="mono contact-status" role="status" aria-live="polite" data-status></p>
+    </form>
+  </section>
+</LogLayout>
+
+<script>
+  // Send without leaving the page; without JavaScript the form posts to Netlify as usual.
+  const messages = {
+    pending: "Sending…",
+    success: "Thank you! It's in my inbox.",
+    error: "Something went wrong. Try again?",
+  };
+
+  document.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach((form) => {
+    const status = form.querySelector<HTMLElement>("[data-status]");
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    const setStatus = (key: keyof typeof messages) => {
+      if (status) status.textContent = messages[key];
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button) button.disabled = true;
+      setStatus("pending");
+
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+        const response = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body,
+        });
+        if (!response.ok) throw new Error("Form submission failed");
+        form.reset();
+        setStatus("success");
+      } catch {
+        setStatus("error");
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  });
+</script>

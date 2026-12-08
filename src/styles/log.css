@@ -2459,6 +2459,162 @@
     border-color: var(--color-cream);
   }
 
+  /* ── Get in touch (/contact/): form on cream, the call note on pale rust ── */
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 48px;
+    padding-top: clamp(28px, 4vw, 48px);
+    padding-bottom: clamp(32px, 4.5vw, 56px);
+  }
+
+  .contact-form {
+    flex: 999 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+
+  .contact-row .contact-field {
+    flex: 1 1 240px;
+  }
+
+  .contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contact-label {
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .contact-message {
+    padding: 14px 16px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .contact-topics {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .contact-topics legend {
+    margin-bottom: 10px;
+  }
+
+  .contact-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .contact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px solid var(--color-ink);
+    background: var(--color-cream);
+    font-family: var(--font-button);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
+  /* The forms plugin paints a checked radio in its text colour */
+  .contact-chip input {
+    margin: 0;
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+    background-color: var(--color-cream);
+  }
+
+  .contact-chip input:checked {
+    background-color: var(--color-ink);
+  }
+
+  .contact-chip input:focus {
+    --tw-ring-color: var(--color-ink);
+  }
+
+  .contact-chip:hover,
+  .contact-chip:has(input:checked) {
+    background: var(--color-acid);
+  }
+
+  .contact-chip:has(input:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .contact-send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+
+  .contact-note {
+    color: var(--color-deep);
+  }
+
+  .contact-status {
+    margin: -8px 0 0;
+    min-height: 20px;
+  }
+
+  .contact-aside {
+    flex: 1 1 300px;
+    align-self: flex-start;
+    box-sizing: border-box;
+    border: 2px solid var(--color-ink);
+    background: var(--color-panel);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact-aside p {
+    margin: 0;
+    font-size: 17px;
+  }
+
+  .contact-tag {
+    align-self: flex-start;
+    background: var(--color-cream);
+    border: 2px solid var(--color-ink);
+    padding: 3px 8px;
+    font-weight: 700;
+  }
+
+  @media (min-width: 940px) {
+    .contact-aside {
+      order: 2;
+    }
+  }
+
   /* ── Prev / next ── */
   .log-body a.pn {
     flex: 1 1 300px;

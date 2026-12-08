@@ -4,7 +4,7 @@ title: Do you get customer requests for how to integrate your SaaS with Gatsby?
 lead: No time to keep up-to-date with yet another fast-moving framework while also building and maintaining your product?
 cta:
   label: Book a short call to kick things off
-  href: https://savvycal.com/raae/demo
+  href: /contact/
   note: or email queen@raae.codes if you would rather keep it all asynchronous
 sections:
   - element: header

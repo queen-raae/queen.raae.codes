@@ -7,7 +7,7 @@ seo:
   description: Book a Gatsby Code review with Queen Raae. Friendly advice you can put into action immediately, guaranteed!
 cta:
   label: Book your intro session
-  href: https://savvycal.com/raae/code-review
+  href: /contact/
   noteTitle: 2.445 USD with a 100% Money back guarantee.
   note: If you are not happy after the initial call, let me know, and I'll refund your payment in full. No hard feelings!
 sections:
