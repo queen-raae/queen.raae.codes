@@ -2462,14 +2462,14 @@
   /* ── Get in touch (/contact/): form on cream, the call note on pale rust ── */
   .contact {
     display: flex;
-    flex-wrap: wrap;
-    gap: 32px 48px;
+    flex-direction: column;
+    gap: 32px;
     padding-top: clamp(28px, 4vw, 48px);
     padding-bottom: clamp(32px, 4.5vw, 56px);
   }
 
   .contact-form {
-    flex: 999 1 560px;
+    max-width: 800px;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -2585,8 +2585,8 @@
   }
 
   .contact-aside {
-    flex: 1 1 300px;
     align-self: flex-start;
+    max-width: 800px;
     box-sizing: border-box;
     border: 2px solid var(--color-ink);
     background: var(--color-panel);
@@ -2607,12 +2607,6 @@
     border: 2px solid var(--color-ink);
     padding: 3px 8px;
     font-weight: 700;
-  }
-
-  @media (min-width: 940px) {
-    .contact-aside {
-      order: 2;
-    }
   }
 
   /* ── Prev / next ── */
