@@ -9,6 +9,6 @@ I can help you with most things web (dev) related:
 - Connecting services with **Zapier** or **Make** is in my wheelhouse.
 - Problems with emails? I have experience with **Convertkit**, **Mailchimp** and the like.
 
-And a whole lot more, if you are unsure [book a call](https://savvycal.com/raae/emergency) and I'll cancel + refund if it's not my jam.
+And a whole lot more, if you are unsure [book a call](/contact/) and I'll cancel + refund if it's not my jam.
 
 If it's Webflow or Next though, I'm not your gal 🤷‍♀️

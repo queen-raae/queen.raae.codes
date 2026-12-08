@@ -118,26 +118,26 @@
   to = "/2026-10-19-notes-on-the-only-saas-moats-left-in-2026/"
   status = 301
 
-# Retired landing pages (Oct 2026 logbook redesign)
+# Retired landing pages (Oct 2026 logbook redesign); the old booking offers go to Get in touch
 [[redirects]]
   from = "/gatsby-bootcamps/*"
   to = "/"
   status = 301
 [[redirects]]
   from = "/gatsby-code-review/"
-  to = "/"
+  to = "/contact/"
   status = 301
 [[redirects]]
   from = "/gatsby-emergency/"
-  to = "/"
+  to = "/contact/"
   status = 301
 [[redirects]]
   from = "/emergency/"
-  to = "/"
+  to = "/contact/"
   status = 301
 [[redirects]]
   from = "/done-for-you-demo/"
-  to = "/"
+  to = "/contact/"
   status = 301
 [[redirects]]
   from = "/dev-task-cheatsheet/"

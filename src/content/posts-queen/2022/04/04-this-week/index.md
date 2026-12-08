@@ -14,7 +14,7 @@ Let me know if you come over any good Gatsby React 18 content. I have not had ti
 
 The Sanity Source Plugin got [ready for Gatsby ImageCDN](https://twitter.com/sellwood_jack/status/1508854860497575939?t=fgthDaQ48WQFmzId18zycQ&s=19).
 
-If you need help getting your plugin ready, book a [call with Cap'n Ola and me](https://savvycal.com/raae/gatsby)!
+If you need help getting your plugin ready, book a [call with Cap'n Ola and me](/contact/)!
 
 ## Our streaming schedule this week
 
