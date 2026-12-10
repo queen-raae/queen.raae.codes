@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import LogLayout from "../../layouts/LogLayout.astro";
+import TitleBlock from "../../components/log/TitleBlock.astro";
+import Divider from "../../components/log/Divider.astro";
+
+// Mum's recipes, in Norwegian. Not in the menu, sitemap, search or feeds, and noindex.
+const recipes = (await getCollection("recipes")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<LogLayout
+  title="Oppskrifter"
+  description="Mammas oppskrifter, med bilder av de håndskrevne originalene."
+  lang="no"
+  noindex
+  newsletter={false}
+>
+  <TitleBlock><span class="acid">Oppskrifter</span>.</TitleBlock>
+
+  <section class="recipe-list gutter">
+    {
+      recipes.map((recipe) => (
+        <a href={`/oppskrifter/${recipe.slug}/`} class="recipe-row">
+          <Image src={recipe.data.photo} alt="" widths={[120, 240]} sizes="120px" class="recipe-thumb" />
+          <span class="recipe-row-text">
+            <span class="recipe-row-title">{recipe.data.title}</span>
+            <span class="mono">
+              {recipe.data.kind} · {recipe.data.meta}
+            </span>
+          </span>
+        </a>
+      ))
+    }
+  </section>
+
+  <Divider />
+</LogLayout>

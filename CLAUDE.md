@@ -29,6 +29,7 @@ npm run prettier   # Format code
 | `posts-olavea` | content | `src/content/posts-olavea/` | Markdown |
 | `landing`      | content | `src/content/landing/`      | Markdown |
 | `talks`        | content | `src/content/talks/`        | Markdown |
+| `recipes`      | content | `src/content/recipes/`      | Markdown |
 | `tags`         | data    | `src/content/tags/`         | YAML     |
 | `testimonials` | data    | `src/content/testimonials/` | YAML     |
 
@@ -84,4 +85,5 @@ Blog post paths follow the pattern: `posts-queen/YYYY/MM/DD-slug/index.md`
 - `draft: true` entries show on deploy previews only (`CONTEXT !== "production"`)
 - `retired/` holds the old landing pages (bootcamps, emergency, Bridgerton…) and their components, kept but not built or linted; their content stays in `src/content/landing/`
 - Sitemap excludes `/tag/*` and subscription management pages
+- Recipes (`/oppskrifter/`) are Mum's recipes in Norwegian: one folder per recipe in `src/content/recipes/` with all data in frontmatter (ingredients, steps with `kind` arbeid/vent/ovn, and `original.jpg`, the photo of her handwritten page). `<mark>` (and `mom: true` on an ingredient) marks her own words from the notebook; the rest is filled in. The section is noindex (`noindex` prop on `LogLayout`), not in the menu, sitemap, search or feeds
 - Search is an overlay (`src/components/log/SearchOverlay.astro`) over a Fuse index at `/search-index.json`; there is no search page, `/?q=term` opens the overlay and `/search/` redirects there
