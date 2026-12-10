@@ -49,6 +49,7 @@ Blog post paths follow the pattern: `posts-queen/YYYY/MM/DD-slug/index.md`
 - `src/lib/og-image.ts` — OG image generation (1200x628, per-author styling)
 - `src/lib/feed.ts` — RSS feed generation (separate feeds per author)
 - `src/layouts/BaseLayout.astro` — Root HTML layout with meta tags and Fathom analytics
+- `src/pages/contact.astro` — Get in touch (`/contact/`): a Netlify form named `contact` (honeypot `bot-field`, sent with fetch, posts normally without JS). Replaces the old SavvyCal booking links; the retired offer URLs (`/emergency/`, `/gatsby-emergency/`, `/gatsby-code-review/`, `/done-for-you-demo/`) redirect here. Submission emails are set up in the Netlify UI (Forms → notifications)
 - `src/components/log/NewsletterBlock.astro` — ConvertKit signup (plum block), defaults to the QUEEN form
 
 ## Environment variables

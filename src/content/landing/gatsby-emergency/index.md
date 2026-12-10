@@ -7,7 +7,7 @@ seo:
   description: Book a 1-on-1 Gatsby Call with Queen Raae. Friendly advice you can put into action immediately, guaranteed!
 cta:
   label: Book your call
-  href: https://savvycal.com/raae/emergency
+  href: /contact/
 sections:
   - element: header
     content: main, cta
@@ -29,7 +29,7 @@ Get Unstuck – Often, all it takes to get unstuck is to talk to the right perso
 
 ## Here's How It Works
 
-You book an Emergency Gatsby Call with me using [my scheduling link](https://savvycal.com/raae/emergency). The event is 60 minutes, but you might want to block out extra time in case we go a little long. Our call will take place over Whereby. When booking, I'll ask you to give me a quick rundown of your troubles and your tech stack.
+You book an Emergency Gatsby Call with me using [my scheduling link](/contact/). The event is 60 minutes, but you might want to block out extra time in case we go a little long. Our call will take place over Whereby. When booking, I'll ask you to give me a quick rundown of your troubles and your tech stack.
 
 ### 100% Money back guarantee
 

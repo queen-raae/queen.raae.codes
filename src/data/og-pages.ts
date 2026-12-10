@@ -29,6 +29,11 @@ export const OG_PAGES = {
     title: "Happiness",
     description: "Photos of small things that made Queen Raae happy.",
   },
+  contact: {
+    labels: ["Get in touch"],
+    title: "Get in touch",
+    description: "Want Queen Raae on your stage, your podcast or your project? Tell her a little about it.",
+  },
   about: {
     labels: ["About"],
     title: "About",
