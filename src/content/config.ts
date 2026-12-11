@@ -110,6 +110,42 @@ const postsJeanclaw = defineCollection({
   schema: postSchema,
 });
 
+// Recipes (/oppskrifter/): Mum's recipes, in Norwegian and kept out of search engines.
+// <mark> in a name or step text marks her own words from the notebook; the rest is filled in.
+const recipes = defineCollection({
+  type: "content",
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      kind: z.string(), // Brød, Julebrød, Julekaker, Dessert…
+      order: z.number().default(99),
+      meta: z.string(), // One line for the list, e.g. "2 store brød · ca. 4 timer"
+      lead: z.string(),
+      yields: z.array(z.string()).default([]),
+      photo: image(), // Photo of the handwritten original, next to index.md
+      photoAlt: z.string(),
+      total: z.string().optional(),
+      timeNote: z.string().optional(),
+      ingredients: z.array(
+        z.object({
+          amount: z.string().default(""),
+          name: z.string(),
+          mom: z.boolean().default(false),
+          note: z.string().optional(),
+        }),
+      ),
+      steps: z.array(
+        z.object({
+          title: z.string(),
+          time: z.string().optional(),
+          kind: z.enum(["arbeid", "vent", "ovn"]).default("arbeid"),
+          text: z.array(z.string()).default([]),
+          tip: z.string().optional(),
+        }),
+      ),
+    }),
+});
+
 // Landing pages collection
 const landing = defineCollection({
   type: "content",
@@ -263,6 +299,7 @@ export const collections = {
   "posts-olavea": postsOlavea,
   "posts-jeanclaw": postsJeanclaw,
   landing: landing,
+  recipes: recipes,
   talks: talks,
   tags: tags,
   testimonials: testimonials,

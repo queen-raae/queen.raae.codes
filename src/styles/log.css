@@ -3185,3 +3185,304 @@
   background: var(--color-acid);
   color: var(--color-ink);
 }
+
+/* ── Recipes (/oppskrifter/) ──
+   The "Plakat" look: a pale rust band with a big title, Mum's handwritten page in a frame hanging
+   over the band's edge, ingredients beside the steps, and the steps strung on a plum line. */
+@layer components {
+  .recipe-list {
+    padding-top: clamp(24px, 4vw, 48px);
+    padding-bottom: clamp(32px, 5vw, 64px);
+  }
+
+  .log-body .recipe-row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: clamp(16px, 3vw, 24px);
+    align-items: center;
+    padding: 18px 0;
+    border-top: 2px solid var(--color-ink);
+    text-decoration: none;
+  }
+
+  .recipe-row:last-child {
+    border-bottom: 2px solid var(--color-ink);
+  }
+
+  .recipe-thumb {
+    display: block;
+    width: 96px;
+    height: 120px;
+    object-fit: cover;
+    object-position: top;
+    border: 2px solid var(--color-ink);
+  }
+
+  .recipe-row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .recipe-row-title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3.4vw, 32px);
+    line-height: 1.1;
+  }
+
+  .recipe-band {
+    background: var(--color-panel);
+    border-bottom: 2px solid var(--color-ink);
+    padding-top: clamp(32px, 5vw, 56px);
+    padding-bottom: clamp(28px, 4vw, 40px);
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 40px);
+    align-items: end;
+  }
+
+  .recipe-band-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .recipe-band h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .recipe-lead {
+    margin: 0;
+    font-size: clamp(19px, 1.8vw, 22px);
+    line-height: 1.5;
+    max-width: 30em;
+  }
+
+  .recipe-yields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .recipe-yields li {
+    border: 2px solid var(--color-ink);
+    background: var(--color-cream);
+    padding: 4px 10px;
+  }
+
+  .recipe-original {
+    margin: 0 0 -96px;
+    border: 2px solid var(--color-ink);
+    background: var(--color-cream);
+    padding: 16px;
+    position: relative;
+  }
+
+  .recipe-original img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .recipe-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(32px, 5vw, 56px);
+    align-items: start;
+    padding-top: 150px;
+    padding-bottom: clamp(32px, 5vw, 56px);
+  }
+
+  .recipe-h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(26px, 3vw, 30px);
+    line-height: 1.1;
+  }
+
+  .recipe-spark {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23FBBF24' d='M8 1.5C8.5 5.6 10.4 7.5 14.5 8 10.4 8.5 8.5 10.4 8 14.5 7.5 10.4 5.6 8.5 1.5 8 5.6 7.5 7.5 5.6 8 1.5Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  .recipe-ingredients ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 2px solid var(--color-ink);
+  }
+
+  .recipe-ingredients li {
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .recipe-ingredients small {
+    display: block;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .recipe-total {
+    margin: 0 0 6px;
+    font-weight: 600;
+  }
+
+  .recipe-time-note {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .recipe-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0 0 28px;
+  }
+
+  .recipe-square {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--color-ink);
+    background: var(--color-ink);
+    vertical-align: -1px;
+  }
+
+  .recipe-square--vent {
+    background: var(--color-cream);
+  }
+
+  .recipe-square--ovn {
+    background: var(--color-acid);
+  }
+
+  .recipe-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .recipe-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+    gap: 24px;
+    margin-left: 8px;
+    padding: 0 0 32px 30px;
+    border-left: 2px solid var(--color-ink);
+  }
+
+  .recipe-step:last-child {
+    border-left-color: transparent;
+  }
+
+  .recipe-step::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 3px;
+    width: 18px;
+    height: 18px;
+    box-sizing: border-box;
+    border: 2px solid var(--color-ink);
+    background: var(--color-ink);
+  }
+
+  .recipe-step--vent::before {
+    background: var(--color-cream);
+  }
+
+  .recipe-step--ovn::before {
+    background: var(--color-acid);
+  }
+
+  .recipe-step h3 {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.15;
+  }
+
+  .recipe-step p {
+    margin: 0 0 10px;
+  }
+
+  .recipe-tip {
+    border: 2px solid var(--color-ink);
+    background: var(--color-acid);
+    padding: 10px 14px;
+  }
+
+  .recipe-source {
+    padding-top: 20px;
+    padding-bottom: clamp(32px, 5vw, 56px);
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .recipe-source p {
+    margin: 0;
+    max-width: 40em;
+  }
+
+  @media (max-width: 760px) {
+    .recipe-band {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .recipe-original {
+      width: min(100%, 360px);
+      box-sizing: border-box;
+      margin-bottom: -72px;
+    }
+
+    .recipe-body {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: 104px;
+    }
+
+    .recipe-step {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+  }
+}
+
+/* Mum's own words: pale rust, not the site's amber <mark> (that rule sits outside the layers) */
+.log-body .recipe mark {
+  background: var(--color-panel);
+  font-style: italic;
+  padding: 0 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.log-body .recipe .recipe-tip mark {
+  background: var(--color-cream);
+}
