@@ -3190,8 +3190,8 @@
    The "Plakat" look: a pale rust band with a big title, Mum's handwritten page in a frame hanging
    over the band's edge, ingredients beside the steps, and the steps strung on a plum line. */
 @layer components {
-  .recipe-list {
-    padding-bottom: clamp(32px, 5vw, 64px);
+  .recipe-row:last-child {
+    border-bottom: 2px solid var(--color-ink);
   }
 
   /* The title block's rule above the first row stands in for its own */
@@ -3218,10 +3218,6 @@
 
   .recipe-row:hover .recipe-row-title > span {
     background: var(--color-acid);
-  }
-
-  .recipe-row:last-child {
-    border-bottom: 2px solid var(--color-ink);
   }
 
   .recipe-thumb {

@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import LogLayout from "../../layouts/LogLayout.astro";
 import TitleBlock from "../../components/log/TitleBlock.astro";
-import Divider from "../../components/log/Divider.astro";
 
 // Mum's recipes, in Norwegian. Not in the menu, sitemap, search or feeds, and noindex.
 const recipes = (await getCollection("recipes")).sort((a, b) => a.data.order - b.data.order);
@@ -35,6 +34,4 @@ const recipes = (await getCollection("recipes")).sort((a, b) => a.data.order - b
       ))
     }
   </section>
-
-  <Divider />
 </LogLayout>
