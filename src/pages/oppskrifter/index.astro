@@ -18,13 +18,15 @@ const recipes = (await getCollection("recipes")).sort((a, b) => a.data.order - b
 >
   <TitleBlock><span class="acid">Oppskrifter</span>.</TitleBlock>
 
-  <section class="recipe-list gutter">
+  <section class="recipe-list">
     {
       recipes.map((recipe) => (
         <a href={`/oppskrifter/${recipe.slug}/`} class="recipe-row">
           <Image src={recipe.data.photo} alt="" widths={[120, 240]} sizes="120px" class="recipe-thumb" />
           <span class="recipe-row-text">
-            <span class="recipe-row-title">{recipe.data.title}</span>
+            <span class="recipe-row-title">
+              <span>{recipe.data.title}</span>
+            </span>
             <span class="mono">
               {recipe.data.kind} · {recipe.data.meta}
             </span>

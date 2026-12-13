@@ -3191,8 +3191,12 @@
    over the band's edge, ingredients beside the steps, and the steps strung on a plum line. */
 @layer components {
   .recipe-list {
-    padding-top: clamp(24px, 4vw, 48px);
     padding-bottom: clamp(32px, 5vw, 64px);
+  }
+
+  /* The title block's rule above the first row stands in for its own */
+  .log-body .recipe-row:first-child {
+    border-top: 0;
   }
 
   .log-body .recipe-row {
@@ -3200,9 +3204,20 @@
     grid-template-columns: 96px minmax(0, 1fr);
     gap: clamp(16px, 3vw, 24px);
     align-items: center;
-    padding: 18px 0;
+    padding: 18px clamp(16px, 3vw, 32px);
     border-top: 2px solid var(--color-ink);
+    color: var(--color-ink);
     text-decoration: none;
+  }
+
+  /* Like the archive rows: the row stays cream on hover, the title lights up */
+  .log-body .recipe-row:hover {
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .recipe-row:hover .recipe-row-title > span {
+    background: var(--color-acid);
   }
 
   .recipe-row:last-child {
