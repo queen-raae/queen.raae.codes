@@ -27,7 +27,8 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         // Exclude certain pages from sitemap
-        const excludedPaths = ["/posts/preferences/", "/posts/welcome/", "/posts/reminders/"];
+        // /oppskrifter/ (recipes) is noindex, so it stays out too
+        const excludedPaths = ["/posts/preferences/", "/posts/welcome/", "/posts/reminders/", "/oppskrifter/"];
         return !excludedPaths.some((path) => page.includes(path)) && !page.includes("/tag/"); // Exclude tag archives
       },
     }),
