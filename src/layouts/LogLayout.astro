@@ -16,6 +16,7 @@ interface Props {
   feeds?: { title: string; href: string }[];
   lang?: string;
   article?: { publishedTime: string; author?: string; tags?: string[] };
+  noindex?: boolean;
   newsletter?: boolean;
   /** Log entry page: on phones the entry strip under the header stands in for the menu row */
   entry?: boolean;

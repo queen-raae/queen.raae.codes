@@ -1,0 +1,113 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, type CollectionEntry } from "astro:content";
+import LogLayout from "../../layouts/LogLayout.astro";
+
+export async function getStaticPaths() {
+  const recipes = await getCollection("recipes");
+  return recipes.map((recipe) => ({ params: { slug: recipe.slug }, props: { recipe } }));
+}
+
+interface Props {
+  recipe: CollectionEntry<"recipes">;
+}
+
+const { recipe } = Astro.props;
+const data = recipe.data;
+
+// Squares on the step line: filled for hands-on work, open for waiting, amber for the oven
+const LEGEND = [
+  { kind: "arbeid", label: "arbeid" },
+  { kind: "vent", label: "vent" },
+  { kind: "ovn", label: "ovn" },
+].filter(({ kind }) => data.steps.some((step) => step.kind === kind));
+---
+
+<LogLayout title={data.title} description={data.lead} lang="no" noindex newsletter={false}>
+  <article class="recipe">
+    <header class="recipe-band gutter">
+      <div class="recipe-band-text">
+        <a href="/oppskrifter/" class="navlink -ml-2.5">← Oppskrifter</a>
+        <h1>{data.title}</h1>
+        <p class="recipe-lead">{data.lead}</p>
+        {
+          data.yields.length > 0 && (
+            <ul class="recipe-yields">
+              {data.yields.map((item) => (
+                <li class="mono">{item}</li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <figure class="recipe-original">
+        <Image
+          src={data.photo}
+          alt={data.photoAlt}
+          widths={[400, 720, Math.min(data.photo.width, 1080)]}
+          sizes="(min-width: 760px) 360px, 80vw"
+        />
+      </figure>
+    </header>
+
+    <div class="recipe-body gutter">
+      <section class="recipe-ingredients">
+        <h2 class="recipe-h2"><span class="recipe-spark" aria-hidden="true"></span>Ingredienser</h2>
+        <ul>
+          {
+            data.ingredients.map((item) => (
+              <li>
+                <b>{item.amount}</b>
+                <span>
+                  {item.mom ? <mark>{item.name}</mark> : item.name}
+                  {item.note && <small>{item.note}</small>}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="recipe-method">
+        <h2 class="recipe-h2"><span class="recipe-spark" aria-hidden="true"></span>Fremgangsmåte</h2>
+        {data.total && <p class="recipe-total">{data.total}</p>}
+        {data.timeNote && <p class="recipe-time-note">{data.timeNote}</p>}
+        <p class="recipe-legend mono">
+          {
+            LEGEND.map(({ kind, label }) => (
+              <span>
+                <span class={`recipe-square recipe-square--${kind}`} aria-hidden="true" /> {label}
+              </span>
+            ))
+          }
+        </p>
+        <ol class="recipe-steps">
+          {
+            data.steps.map((step) => (
+              <li class={`recipe-step recipe-step--${step.kind}`}>
+                <h3>
+                  {step.title}
+                  {step.time && <span class="mono">{step.time}</span>}
+                </h3>
+                <div>
+                  {step.text.map((text) => (
+                    <p set:html={text} />
+                  ))}
+                  {step.tip && (
+                    <p class="recipe-tip">
+                      <strong>Viktigst av alt:</strong> <Fragment set:html={step.tip} />
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+
+    <div class="recipe-source gutter">
+      <p><mark>Det uthevete</mark> er hentet fra notatboken til mamma, resten har KI hjulpet med.</p>
+    </div>
+  </article>
+</LogLayout>

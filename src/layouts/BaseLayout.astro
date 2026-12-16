@@ -45,6 +45,8 @@ interface Props {
   feeds?: RssFeed[];
   lang?: string;
   article?: { publishedTime: string; author?: string; tags?: string[] };
+  /** Keep search engines out (robots noindex) */
+  noindex?: boolean;
   children?: any;
 }
 
@@ -59,6 +61,7 @@ const {
   feeds = [],
   lang = "en",
   article,
+  noindex = false,
 } = Astro.props;
 
 // Always include the main feed, plus any page-specific feeds
@@ -91,7 +94,7 @@ const socialImageIsCard = pageImage?.startsWith("/og/");
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang === "no" ? "nb" : "en"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -101,6 +104,7 @@ const socialImageIsCard = pageImage?.startsWith("/og/");
 
     <title>{pageTitle}</title>
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>"
