@@ -124,6 +124,8 @@ const recipes = defineCollection({
       yields: z.array(z.string()).default([]),
       photo: image(), // Photo of the handwritten original, next to index.md
       photoAlt: z.string(),
+      // Where the highlighted words come from, e.g. "notatboken til mamma" (the default)
+      source: z.string().default("notatboken til mamma"),
       total: z.string().optional(),
       timeNote: z.string().optional(),
       ingredients: z.array(
